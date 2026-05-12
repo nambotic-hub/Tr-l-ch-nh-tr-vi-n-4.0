@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-army-dark: #1b2e1b;
+  --color-army-green: #2d4f2d;
+  --color-army-light: #4b6e4b;
+  --color-army-accent: #facc15;
+  --color-chat-bg: #f3f4f6;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.military-gradient {
+  background: linear-gradient(135deg, var(--color-army-dark) 0%, var(--color-army-green) 100%);
+}
+
+.chat-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-army-light) transparent;
+}
+
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background-color: var(--color-army-light);
+  border-radius: 10px;
+}
+
+.typing-indicator span {
+  height: 8px; width: 8px;
+  background: currentColor;
+  display: inline-block;
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: bounce 1.3s infinite;
+}
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+}
+
+.status-dot {
+  height: 10px; width: 10px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.markdown-body p {
+  margin-bottom: 0.5rem;
+}
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+.markdown-body ul, .markdown-body ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.markdown-body ul {
+  list-style-type: disc;
+}
+.markdown-body ol {
+  list-style-type: decimal;
+}
+.markdown-body li {
+  margin-bottom: 0.25rem;
+}
+.markdown-body strong {
+  font-weight: 600;
+}
